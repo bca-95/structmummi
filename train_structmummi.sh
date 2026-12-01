@@ -2,7 +2,10 @@
 # =====================================================================
 # train_structmummi.sh
 # Runs the StructMuMMI training in one command:
-#   1. training/execute_johnsen.sh       train the XGBoost models (repeat_1 ... repeat_N)
+#   1. training of the XGBoost models (repeat_1 ... repeat_N), with the model chosen by --model:
+#        johnsen  : training/execute_johnsen.sh
+#        medvedev : training/execute_medvedev.sh
+#        colrow   : training/execute_colrow.sh
 #   2. training/run_prioritize_snps.sh   meta-model + SNP prioritization + VEP annotation
 # =====================================================================
 set -euo pipefail
@@ -11,6 +14,8 @@ SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"   # 
 TRAIN_DIR="${SCRIPT_DIR}/training"
 
 start_from=1
+MODEL=""
+OUTDIR="" 
 
 # Options are collected per script:
 TRAIN_ARGS=()     # for execute_johnsen.sh
@@ -19,6 +24,11 @@ PRIO_ARGS=()      # for run_prioritize_snps.sh
 usage() {
 cat <<EOF
 Usage: train_structmummi.sh [options]
+
+Model (required):
+  --model NAME            johnsen  
+                          medvedev 
+                          colrow
 
 Pipeline:
   --start_from N          1 = training + prioritization (default)
@@ -41,8 +51,8 @@ Options given to step 2 only (to prioritize SNPs):
  
 EOF
     echo
-    echo "------------- Step 1: training model ----------------------"
-    bash "${TRAIN_DIR}/execute_johnsen.sh" --help
+    echo "------------- Step 1: training model ${MODEL} ----------------------"
+    bash "${TRAIN_DIR}/execute_${MODEL}.sh" --help
     echo
     echo "------------- Step 2: Prioritizing SNPs (run_prioritize_snps.sh) -------------"
     bash "${TRAIN_DIR}/run_prioritize_snps.sh" --help
@@ -51,6 +61,12 @@ EOF
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    # --- choice of the model
+    --model)
+        MODEL="$2"; shift 2 ;;
+    # --- both steps
+    --outdir)
+        OUTDIR="$2"; shift 2 ;;
     # --- both steps
     --genotype_path|--outdir|--device|--test_size|--rd_state_test|--disease_name)
         TRAIN_ARGS+=( "$1" "${2:-}" ); PRIO_ARGS+=( "$1" "${2:-}" ); shift 2 ;;
@@ -70,13 +86,22 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+
+
+# The same output folder for both steps
+OUTDIR="${OUTDIR:-training_analysis/ML_${MODEL}}"
+TRAIN_ARGS+=( --outdir "$OUTDIR" )
+PRIO_ARGS+=(  --outdir "$OUTDIR" )
+
+
+
 [[ "$start_from" == "1" || "$start_from" == "2" ]] || { echo "ERROR: --start_from must be 1 or 2" >&2; exit 1; }
-for s in execute_johnsen.sh run_prioritize_snps.sh; do
+for s in "execute_${MODEL}.sh" run_prioritize_snps.sh; do
     [[ -f "${TRAIN_DIR}/${s}" ]] || { echo "ERROR: ${TRAIN_DIR}/${s} not found" >&2; exit 1; }
 done
 
 # --- Keep a copy of everything printed on screen in a log file
-log_file="train_structmummi.log"
+log_file="train_structmummi_${MODEL}.log"
 exec > >(tee -a "$log_file") 2>&1
 
 # --- Run one step, print its name and duration
@@ -99,12 +124,14 @@ run_step() {
         echo "!!!   train_structmummi.sh --start_from $n [same options as before]" >&2
         exit 1
     fi
-    echo ">>> Step $n done in $(( (SECONDS - t0) / 60 )) min"
+
+    local dt=$(( SECONDS - t0 ))
+    echo ">>> Step $n done in $(( dt / 3600 ))h $(( (dt % 3600) / 60 ))min"
 }
 
 echo "train_structmummi started $(date '+%Y-%m-%d %H:%M:%S') in $(pwd)"
 
-run_step 1 execute_johnsen.sh     bash "${TRAIN_DIR}/execute_johnsen.sh"     "${TRAIN_ARGS[@]}"
+run_step 1 "execute_${MODEL}.sh"     bash "${TRAIN_DIR}/execute_${MODEL}.sh"     "${TRAIN_ARGS[@]}"
 run_step 2 run_prioritize_snps.sh bash "${TRAIN_DIR}/run_prioritize_snps.sh" "${PRIO_ARGS[@]}"
 
 echo

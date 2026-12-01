@@ -52,7 +52,7 @@ genotype_path     = config["genotype_path"]
 param_out = config["param_out"]
 train_build_size = config.get("train_build_size", 0.5)
 test_size = config.get("test_size", 0.1)
-nb_sample_folds  = config.get("nb_sample_folds", 4)
+
 rd_state_test   = config.get("rd_state_test", 42)
 rd_state_build  = config.get("rd_state_build", 42)
 rd_state_snps_block = config.get("rd_state_snps_block", 42)

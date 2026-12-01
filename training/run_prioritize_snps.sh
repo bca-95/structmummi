@@ -30,7 +30,7 @@ PYTHON_BIN="python3"
 # --------------------------------------------------------
 
 GENOTYPE_PATH="qc_imputed/outputs_eur_imputed/merge_recodeA.raw"
-OUTDIR="training_analysis/ML_johnsen"
+OUTDIR=""
 DISEASE_NAME="diseaseX"
 REF_HG_TARGET="hg38"
 N_JOBS_PRIO="46"

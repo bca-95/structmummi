@@ -75,12 +75,12 @@ fi
 if [[ "$perform_imputation" == "yes" ]]; then
     i_file="../plink_imp7_all"
 elif [[ "$perform_imputation" == "no" ]]; then
-    i_file="../plink13"
+    i_file="../plink_13"
 fi
 
 ### Step 1 ###
 
-mkdir qc_imputed
+mkdir -p qc_imputed
 cd qc_imputed
 
 # the output of the first command have all variants (exons+intron)

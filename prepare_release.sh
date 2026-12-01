@@ -24,7 +24,11 @@ if ! command -v conda-pack >/dev/null 2>&1; then #with every package at exactly 
 fi
 
 echo "--- 1/4 Packing external tools"
-tar -czf "$OUT/external_tools.tar.gz" external_tools/plink external_tools/bcftools-1.23.1
+tar -czf "$OUT/external_tools.tar.gz" external_tools/plink \
+        external_tools/bcftools-1.23.1\
+        external_tools/Eagle_v2.4.1\
+        external_tools/Minimac4/build/minimac4
+        #external_tools/.vep # too heavy, cannot be load to zenodo. Users have to download
 
 #LATER
 echo "--- 2/4 Packing references"
@@ -34,7 +38,8 @@ tar -czf "$OUT/reference_hg19.tar.gz" references/reference_hg19
 tar -czf "$OUT/reference_p14.tar.gz" references/reference_p14
 
 echo "--- 3/4 Packing conda environments"
-for env in gcta_env liftover_env; do
+mkdir -p "${REPO_DIR}/conda_env"
+for env in gcta_env liftover_env s2_mapping jupyter_env2; do
     conda-pack -n "$env" -o "$OUT/${env}.tar.gz" --ignore-missing-files --force
     # Also keep a readable list of the exact versions in the repo
     conda env export -n "$env" --no-builds > "${REPO_DIR}/conda_env/${env}.yml"

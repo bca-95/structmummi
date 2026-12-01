@@ -97,8 +97,8 @@ Model:
   --iteration_evals N     Hyper-parameter tuning trials (default: $ITERATION_EVALS)
   --test_size F           Fraction of samples in the test set (default: $TEST_SIZE)
   --train_build_size F    Fraction of the remaining samples in the build set (default: $TRAIN_BUILD_SIZE)
-  --min_k F               Min number of top features tried (default: $MIN_K)
-  --max_k F               Max number of top features tried (default: $MAX_K)
+  --min_k F               Min number of top features to pick in the build training (default: $MIN_K)
+  --max_k F               Max number of top features to pick in the build training (default: $MAX_K)
   --nsplits_shap_rank N   When computing feature importances, the rank datasets is split into (default: $NSPLITS_SHAP_RANK)
   --rd_state_test F       Assigned seed for partitioning the test set (default: $RD_STATE_TEST)
 EOF

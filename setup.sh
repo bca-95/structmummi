@@ -9,10 +9,10 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 
 # --- Where the files are stored (Zenodo record)
-ZENODO_RECORD="633801"      
+ZENODO_RECORD="652069"      
 BASE_URL="${BASE_URL:-https://sandbox.zenodo.org/records/${ZENODO_RECORD}/files}"
 
-FILES="external_tools.tar.gz  gcta_env.tar.gz liftover_env.tar.gz reference_1000G_hg19.tar.gz reference_1000G_hg38.tar.gz reference_hg19.tar.gz reference_p14.tar.gz"
+FILES="external_tools.tar.gz  gcta_env.tar.gz liftover_env.tar.gz s2_mapping.tar.gz jupyter_env2.targ.gz reference_1000G_hg19.tar.gz reference_1000G_hg38.tar.gz reference_hg19.tar.gz reference_p14.tar.gz"
 DL_DIR="${REPO_DIR}/downloads"
 
 # --- Checks
@@ -49,7 +49,7 @@ for f in external_tools.tar.gz \
 done
 
 # --- 4. Unpack the conda environments
-for env in gcta_env liftover_env; do
+for env in gcta_env liftover_env s2_mapping jupyter_env2; do
     target="${ENVS_DIR}/${env}"
     if [[ -d "$target" ]]; then
         echo "--- Environment $env already exists in $target, skipped"

@@ -38,7 +38,7 @@ hc_threshold="0.1"
 
 maf="0.01"
 perform_imputation="yes"
-cleanup="yes"
+cleanup="no"
 start_from=1
 
 
@@ -232,10 +232,15 @@ run_step 4 qc_filtering_snpid_imputed.sh \
     --maf "$maf" \
     --perform_imputation "$perform_imputation"
  
-# step 5: Delete intermediate files
+# step 5: Generate genotype matrix
 # If imputation performed the phasing and imputation file is not deleted
 # and can be reused. They take a large amount of time to generated.
 run_step 5 create_output_eur_imputed.sh \
+    --perform_imputation "$perform_imputation" 
+
+# step 6: Delete intermediate files
+run_step 6 delete_intermediate_files.sh\
     --perform_imputation "$perform_imputation" \
     --cleanup "$cleanup"
+
 

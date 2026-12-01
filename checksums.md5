@@ -1,7 +1,9 @@
-19978aeabdda0487c8b4300b0ded852a  external_tools.tar.gz
-ac4f601acb18efb193b9cd83fee25853  gcta_env.tar.gz
-a9412d61304aba5673bcbc71615ee348  liftover_env.tar.gz
-3276f89a50f0c87cd8eb5fcb8cc52c8c  reference_1000G_hg19.tar.gz
-e1f7fab0f0104709386e46ac7f00c2ed  reference_1000G_hg38.tar.gz
-85b7f76d31b009723c9db473b2a74eb5  reference_hg19.tar.gz
-a0f70185775f04abc96d31d7fd8571c3  reference_p14.tar.gz
+5aae700ac461c8a116ff73c2ffbe6fce  external_tools.tar.gz
+46b807b76b022df8e53384a35043b965  gcta_env.tar.gz
+9d80c8b93244149fb1cccbc00e0903ce  jupyter_env2.tar.gz
+3dbcc675f36af77162d6e2dc0b6c33e7  liftover_env.tar.gz
+6b044943a86c96c0d7d875e8f0b099e2  reference_1000G_hg19.tar.gz
+b414ec38c48ef80b948dd08b78efac68  reference_1000G_hg38.tar.gz
+a68a49df35ee3aeed5543be4cb598ca0  reference_hg19.tar.gz
+0d093a6a45d5aa6644a7bdf52d370497  reference_p14.tar.gz
+694f37ce398a58ed148c81042d82a83f  s2_mapping.tar.gz
