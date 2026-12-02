@@ -6,13 +6,42 @@
 # =====================================================================
 set -euo pipefail
 
+# --- Find conda automatically
+if ! command -v conda >/dev/null 2>&1; then
+    echo "ERROR: conda not found in PATH" >&2; exit 1
+fi
+source "$(conda info --base)/etc/profile.d/conda.sh"
+
+VEP_CACHE="yes"
+REF_HG_TARGET="hg38"
+
+usage() {
+cat <<EOF
+Usage: bash setup.sh [options]
+  --vep_cache yes|no        Download the VEP cache from Ensembl (default: $VEP_CACHE).
+                            Needed to map the prioritized SNPs to genes.
+  --ref_hg_target A         hg38, hg19 or both (default: $REF_HG_TARGET)
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --vep_cache)        VEP_CACHE="${2:-}";  shift 2 ;;
+    --ref_hg_target)    REF_HG_TARGET="${2:-}";  shift 2 ;;
+    -h|--help)       usage; exit 0 ;;
+    *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
+  esac
+done
+
+
+
 REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 
 # --- Where the files are stored (Zenodo record)
 ZENODO_RECORD="652069"      
 BASE_URL="${BASE_URL:-https://sandbox.zenodo.org/records/${ZENODO_RECORD}/files}"
 
-FILES="external_tools.tar.gz  gcta_env.tar.gz liftover_env.tar.gz s2_mapping.tar.gz jupyter_env2.targ.gz reference_1000G_hg19.tar.gz reference_1000G_hg38.tar.gz reference_hg19.tar.gz reference_p14.tar.gz"
+FILES="external_tools.tar.gz  gcta_env.tar.gz liftover_env.tar.gz s2_mapping.tar.gz jupyter_env2.tar.gz reference_1000G_hg19.tar.gz reference_1000G_hg38.tar.gz reference_hg19.tar.gz reference_p14.tar.gz"
 DL_DIR="${REPO_DIR}/downloads"
 
 # --- Checks
@@ -70,6 +99,26 @@ done
 # --- 5. Clean up
 cd "$REPO_DIR"
 rm -rf "$DL_DIR"
+
+# --- Download the cache
+set +u
+conda deactivate
+conda activate jupyter_env2
+set -u
+
+if [[ $VEP_CACHE == "yes" ]]; then
+    if [[ "$REF_HG_TARGET" == "hg38" ]]; then
+        vep_install -a c -s homo_sapiens -y GRCh38 -c "${REPO_DIR}/external_tools/.vep"
+    elif [[ "$REF_HG_TARGET" == "hg19" ]]; then
+        vep_install -a c -s homo_sapiens -y GRCh37 -c "${REPO_DIR}/external_tools/.vep"
+    elif [[ "$REF_HG_TARGET" == "both" ]]; then
+        vep_install -a c -s homo_sapiens -y GRCh38 -c "${REPO_DIR}/external_tools/.vep"
+        vep_install -a c -s homo_sapiens -y GRCh37 -c "${REPO_DIR}/external_tools/.vep"
+    fi
+elif [[ $VEP_CACHE == "no" ]]; then
+    echo "--->>> Cache for VEP is not download. If missing, training will fail. Needed for mapping"
+fi
+
 
 echo
 echo "Setup complete. Test with:"
