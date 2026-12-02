@@ -49,7 +49,7 @@ Then source,
 source ~/.bashrc
 ```
 
-### Preprocessing
+### -------- Preprocessing --------
 The preprocessing steps can be executed (1) fully at once or (2) step by steps for more controllable process, using the function```bash --start_from```.\
 If executed step by step, files created by previous steps has to be already created as only the options below are modifiable, not files name.\
 (1) 
@@ -96,7 +96,7 @@ Options:\
   |6: Delete the intermediate files\
   |'--help'               | Description of the option \
 
-### Models training
+### -------- Models training --------
 Giving a case-control genotype matrix, an ensemble of models is trained, SNPs contribution to the disease prediction are evaluated, and prioritized SNPs (a consensus across the ensemble of models) are listed and mapped to an interaction network.
 For more controllable process, this training block can be performed as a whole or step by step, using the function ```bash --start_from```.
 
