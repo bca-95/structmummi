@@ -20,6 +20,13 @@ cd structmummi
 cd structmummi
 bash setup.sh
 ```
+> [!NOTE]
+> This will download the cache file for VEP of the assembly GRCh38 by default.
+> This file is large, if you have already download it or want the previous version GRCh37,
+> you can add the additional flag
+> ``` bash setup.sh --vep_cache no (no: no downloading of VEP cache, default: yes) --ref_hg_target hg19 (or both, default: yes)```
+
+
 
 ### 3.  Run the scripts from anywhere
 
