@@ -101,7 +101,7 @@ Giving a case-control genotype matrix, an ensemble of models is trained, SNPs co
 For more controllable process, this training block can be performed as a whole or step by step, using the function ```bash --start_from```.
 
 ```bash
-train_structmummi.sh --model johnsen|medvedev (required) <--start_from 1 (default: 1)>
+train_structmummi.sh --model johnsen|medvedev|colrow (required) <--start_from 1 (default: 1)>
 ```
 
 | Option | Values | Default | Description |
